@@ -10,4 +10,9 @@ wheels/
 .venv
 
 .vscode/
-logs/
+logs/SELECT
+    COUNT(*) AS total_records,
+    COUNT(job_id) AS records_with_job_id,
+    COUNT(*) - COUNT(job_id) AS records_without_job_id,
+    SUM(CASE WHEN error = true THEN 1 ELSE 0 END) AS error_records
+FROM raw.jobs.raw_job_postings;
