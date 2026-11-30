@@ -1,5 +1,5 @@
 
-{% set roles = ['data engineer', 'data analyst', 'data scientist'] -%}
+{% set roles = dbt_utils.get_column_values(table=ref('stg_job_postings'), column='search_term') -%}
 
 SELECT
     search_term,
@@ -7,7 +7,7 @@ SELECT
 FROM {{ ref('stg_job_postings') }}
 WHERE search_term IN (
     {% for role in roles %}
-        '{{ role | title }}'{% if not loop.last %},{% endif %}
+        '{{ role }}'{% if not loop.last %},{% endif %}
     {% endfor %}
 )
 GROUP BY search_term
