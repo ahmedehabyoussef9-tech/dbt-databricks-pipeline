@@ -41,7 +41,7 @@ models:
         description: Posting lists Health insurnace amont its extensions
       - name: has_dental_insurance
         description: Posting lists Dental insurnace amont its extensions
-      - name: has_pait_time_off
+      - name: has_paid_time_off
         description: Posting lists Paid time off amont its extensions
       - name: has_no_degree_mentioned
         description: Posting lists No degree mentioned amont its extensions
