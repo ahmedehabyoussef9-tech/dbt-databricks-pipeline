@@ -37,6 +37,20 @@ models:
         description: Raw relative posted time ('10 hours ago'), kept unparsed - search_date carries the time axis; parsing it is a supporter exercise.
       - name: job_salary
         description: Raw salary text, unparsed for now.
+      - name: salary_min
+        description: Lower bound parsed from the salary text; the single
+      - name: salary_max
+        description: Upper bound parsed from the salary text; the singl
+      - name: salary_avg
+        description: >
+          THE standard salary measure: midpoint of the parsed range (as own range). Deliberately unit-
+          agnostic always pair it with salary_currency filters; averaging across periods or currency
+      - name: salary_period
+        description: "Pay period parsed from the salary text: year, hour
+      - name: salary_currency
+        description: >
+          Currency of the salary columns. Leading marker when present ('a salaried row with no marker
+          is stamped 'USD' an explicit, Null only when the row has no salary at all).
       - name: has_health_insurance
         description: Posting lists Health insurnace amont its extensions
       - name: has_dental_insurance
