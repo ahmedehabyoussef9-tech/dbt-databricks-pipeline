@@ -30,7 +30,7 @@ cleaned AS (
         NULLIF(
             TRIM(REGEXP_REPLACE(job_via, '(?i)^via\\s+', '')),
             ''
-        ) AS job_via,
+        ) AS source_platform,
 
         job_posted_at,
         job_schedule_type,

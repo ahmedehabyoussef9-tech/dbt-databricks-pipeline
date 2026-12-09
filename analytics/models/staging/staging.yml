@@ -27,8 +27,8 @@ models:
         description: Employer name, trimmed.
       - name: job_location
         description: Posting location as scraped.
-      - name: job_via
-        description: Posting platform (job_via with the 'via ' scraper artifact stripped, ~6.3k rows).
+      - name: source_platform
+        description: Posting platform (job_via with the 'via ' scraper artifact stripped and renamed as source_platform, ~6.3k rows).
       - name: job_schedule_type
         description: As scraped; 12,252 nulls stay null - documented, not fixed.
       - name: job_work_from_home
@@ -46,7 +46,7 @@ models:
           THE standard salary measure: midpoint of the parsed range (as own range). Deliberately unit-
           agnostic always pair it with salary_currency filters; averaging across periods or currency
       - name: salary_period
-        description: "Pay period parsed from the salary text: year, hour
+        description: Pay period parsed from the salary text; year, hour
       - name: salary_currency
         description: >
           Currency of the salary columns. Leading marker when present ('a salaried row with no marker
