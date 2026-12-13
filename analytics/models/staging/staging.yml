@@ -15,6 +15,10 @@ models:
         - not_null
       - name: search_term
         description: The role the scraper searched for; three values by construction.
+        data_tests:
+          - accepted_values:
+              arguments:
+                 values: ['Data Engineer', 'Data Analyst', 'Data Scientist']
       - name: search_date
         description: Scrape day.
       - name: searched_at
@@ -30,7 +34,30 @@ models:
       - name: source_platform
         description: Posting platform (job_via with the 'via ' scraper artifact stripped and renamed as source_platform, ~6.3k rows).
       - name: job_schedule_type
-        description: As scraped; 12,252 nulls stay null - documented, not fixed.
+        description: As scraped; supports individual and combined schedule types. Empty strings are treated as missing.
+        data_tests:
+        - accepted_values:
+            arguments:
+              values:
+                - 'Full-time'
+                - 'Contractor'
+                - 'Full-time and Part-time'
+                - 'Part-time'
+                - 'Internship'
+                - 'Full-time and Contractor'
+                - 'Full-time and Internship'
+                - 'Part-time and Contractor'
+                - 'Full-time, Part-time, and Contractor'
+                - 'Part-time and Internship'
+                - 'Full-time, Contractor, and Internship'
+                - 'Full-time, Part-time, and Internship'
+                - 'Contractor and Internship'
+                - 'Part-time and Full-time'
+                - 'Contractor and Part-time'
+                - 'Part-time, Contractor, and Internship'
+                - 'Contractor and Full-time'
+              config:
+                severity: warn
       - name: job_work_from_home
         description: True when the posting is flagged remote.
       - name: job_posted_at
@@ -39,8 +66,12 @@ models:
         description: Raw salary text, unparsed for now.
       - name: salary_min
         description: Lower bound parsed from the salary text; the single
+        data_tests:
+          - non_negative
       - name: salary_max
         description: Upper bound parsed from the salary text; the singl
+        data_tests:
+          - non_negative
       - name: salary_avg
         description: >
           THE standard salary measure: midpoint of the parsed range (as own range). Deliberately unit-
